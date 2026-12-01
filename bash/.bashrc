@@ -220,3 +220,6 @@ if hash rustup 2>/dev/null; then
     source <( rustup completions bash )
     source <( rustup completions bash cargo )
 fi
+
+# qt
+export QT_STYLE_OVERRIDE=Adwaita-Dark
