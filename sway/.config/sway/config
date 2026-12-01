@@ -18,8 +18,8 @@ set $term alacritty
 set $menu bemenu-gk | xargs swaymsg exec
 
 ### outputs
-output DP-1 mode 3840x2160@60Hz pos 0 0 scale 2 subpixel rgb adaptive_sync on
-output DP-2 mode 3840x2160@60Hz pos 1920 0 scale 2 subpixel rgb adaptive_sync on
+output DP-1 mode 3840x2160@60Hz pos 0 0 scale 1.8 subpixel rgb adaptive_sync on
+output DP-2 mode 3840x2160@60Hz pos 2134 0 scale 1.8 subpixel rgb adaptive_sync on
 
 ### inputs
 input * {
