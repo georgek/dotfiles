@@ -1,5 +1,7 @@
 # -*- mode: sh; -*-
 
+alias ip='ip -c'
+
 mkcd () {
   mkdir -p "$1"
   cd "$1"
