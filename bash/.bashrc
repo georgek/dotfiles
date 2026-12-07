@@ -148,15 +148,6 @@ if hash direnv 2>/dev/null; then
     eval "$(direnv hook bash)"
 fi
 
-# python venv
-show_virtual_env() {
-  if [[ -n "$VIRTUAL_ENV" && -n "$DIRENV_DIR" ]]; then
-    echo "($(basename $VIRTUAL_ENV)) "
-  fi
-}
-export -f show_virtual_env
-PS1='$(show_virtual_env)'$PS1
-
 # golang
 if hash go 2>/dev/null; then
     unset GOPATH
@@ -165,19 +156,6 @@ fi
 
 # gpg
 export GPG_TTY=$(tty)
-
-# virtualenvwrapper
-if hash virtualenvwrapper.sh 2>/dev/null; then
-    export WORKON_HOME=$HOME/.virtualenvs
-    export PROJECT_HOME=$HOME/code
-    source virtualenvwrapper.sh
-fi
-
-# pyenv
-# export PATH="/home/gk/.pyenv/bin:$PATH"
-# eval "$(pyenv init -)"
-#eval "$(pyenv virtualenv-init -)"
-# pyenv virtualenvwrapper_lazy
 
 # nvm
 # export NVM_DIR="$HOME/dotfiles/nvm/.nvm"
@@ -188,13 +166,17 @@ fi
 export NPM_CONFIG_PREFIX=$HOME/.local/
 
 # python
-if hash pipx 2>/dev/null; then
-    eval "$(register-python-argcomplete pipx)"
-fi
-
 if hash uv 2>/dev/null; then
     source <(uv generate-shell-completion bash)
 fi
+
+show_virtual_env() {
+  if [[ -n "$VIRTUAL_ENV" && -n "$DIRENV_DIR" ]]; then
+    echo "($(basename $VIRTUAL_ENV)) "
+  fi
+}
+export -f show_virtual_env
+PS1='$(show_virtual_env)'$PS1
 
 # kubernetes
 if hash kubectl 2>/dev/null; then
